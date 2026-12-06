@@ -5,7 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import Seo from "@/components/Seo";
 import Reveal from "@/components/Reveal";
 import HeroDevice from "@/components/HeroDevice";
-import { SERVICES, TESTIMONIALS, STATS, PROCESS } from "@/data/static";
+import {
+  CraftTicker,
+  HeroAmbientBackdrop,
+  PrecisionBenchTimeline,
+} from "@/components/MotionGraphics";
+import { SERVICES, TESTIMONIALS, STATS } from "@/data/static";
 import { STORE, BRAND } from "@contracts/constants";
 import { cssVarRgb } from "@/lib/theme";
 
@@ -38,11 +43,7 @@ export default function Home() {
       <Seo title={`Same-Day Phone, Tablet & Laptop Repair in ${BRAND.region}`} description={`Same-day iPhone, Samsung, iPad, MacBook & console repair at ${STORE.address}, ${STORE.city}. Lifetime warranty. Walk-ins welcome.`} />
       {/* HERO */}
       <section className="relative min-h-[92vh] flex items-center overflow-hidden pt-24">
-        <div className="absolute inset-0 bg-gradient-to-br from-ivory via-blush-light to-blush" />
-        <motion.div className="absolute -top-32 -right-32 w-[34rem] h-[34rem] rounded-full bg-burgundy/5"
-          animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} />
-        <motion.div className="absolute bottom-10 left-[8%] w-72 h-72 rounded-full bg-burgundy/10 blur-3xl"
-          animate={{ y: [0, -30, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} />
+        <HeroAmbientBackdrop />
         <div className="relative max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-14 items-center py-16">
           <div>
             <motion.p initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}
@@ -76,6 +77,8 @@ export default function Home() {
           <HeroDevice />
         </div>
       </section>
+
+      <CraftTicker />
 
       {/* SERVICES PREVIEW */}
       <section className="py-24">
@@ -124,17 +127,7 @@ export default function Home() {
             <p className="text-xs tracking-[0.35em] uppercase text-burgundy font-semibold mb-4">How It Works</p>
             <h2 className="font-serif text-4xl md:text-5xl text-ink">From check-in to comeback.</h2>
           </Reveal>
-          <div className="grid md:grid-cols-5 gap-5">
-            {PROCESS.map((p, i) => (
-              <Reveal key={p.n} delay={i * 0.08}>
-                <div className="editorial-card bg-ivory rounded-3xl p-7 h-full hover:-translate-y-2 hover:shadow-lg hover:shadow-burgundy/10 transition-all duration-500">
-                  <p className="font-serif text-3xl text-burgundy/30 mb-4">{p.n}</p>
-                  <h3 className="font-serif text-lg text-ink mb-2">{p.title}</h3>
-                  <p className="text-[13px] text-ink/55 leading-relaxed">{p.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <PrecisionBenchTimeline />
         </div>
       </section>
 

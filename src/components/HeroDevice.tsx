@@ -1,4 +1,11 @@
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import type { MouseEvent } from "react";
 import {
   BatteryCharging,
   Check,
@@ -21,6 +28,24 @@ import {
  */
 export default function HeroDevice() {
   const reduce = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 140, damping: 20 });
+  const smoothY = useSpring(pointerY, { stiffness: 140, damping: 20 });
+  const tiltY = useTransform(smoothX, [-0.5, 0.5], [-14, -4]);
+  const tiltX = useTransform(smoothY, [-0.5, 0.5], [7, -1]);
+
+  const handleMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (reduce) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointerX.set((event.clientX - rect.left) / rect.width - 0.5);
+    pointerY.set((event.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const resetTilt = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   const float = reduce ? { y: 0 } : { y: [0, -12, 0] };
   const floatSlow = reduce ? { y: 0 } : { y: [0, 9, 0] };
@@ -33,6 +58,8 @@ export default function HeroDevice() {
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.2 }}
+      onMouseMove={handleMove}
+      onMouseLeave={resetTilt}
       className="relative hidden min-h-[620px] items-center justify-center lg:flex"
       aria-hidden="true"
     >
@@ -70,9 +97,13 @@ export default function HeroDevice() {
         className="relative z-10 w-[300px]"
         style={{ perspective: "1200px" }}
       >
-        <div
+        <motion.div
           className="relative rounded-[3.4rem] border-[9px] border-[#170b0a] bg-[#170b0a] p-[3px] shadow-[0_50px_90px_-32px_rgba(43,26,24,0.72),0_18px_40px_-24px_rgba(127,29,29,0.55)]"
-          style={{ transform: "rotateY(-9deg) rotateX(3deg)" }}
+          style={
+            reduce
+              ? { transform: "rotateY(-9deg) rotateX(3deg)" }
+              : { rotateY: tiltY, rotateX: tiltX, transformStyle: "preserve-3d" }
+          }
         >
           {/* Side hardware */}
           <span className="absolute -left-[12px] top-28 h-12 w-[3px] rounded-full bg-ink/80" />
@@ -125,6 +156,28 @@ export default function HeroDevice() {
                 <p className="mt-1 text-center text-[8.5px] leading-relaxed text-blush/55">
                   48-point inspection complete
                 </p>
+                {/* Live signal telemetry pulse */}
+                <svg viewBox="0 0 180 22" className="mt-2 h-5 w-40 opacity-85">
+                  <motion.path
+                    d="M 4 12 L 42 12 L 52 5 L 62 18 L 72 4 L 82 15 L 92 12 L 176 12"
+                    fill="none"
+                    stroke="#f3d5d8"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: reduce ? 1 : 0, opacity: 0.4 }}
+                    animate={
+                      reduce
+                        ? { pathLength: 1, opacity: 0.85 }
+                        : { pathLength: [0, 1, 1], opacity: [0.35, 1, 0.35] }
+                    }
+                    transition={
+                      reduce
+                        ? { duration: 0 }
+                        : { duration: 2.8, repeat: Infinity, ease: "easeInOut" }
+                    }
+                  />
+                </svg>
               </div>
 
               <div className="mt-6 space-y-2">
@@ -170,7 +223,7 @@ export default function HeroDevice() {
               />
             )}
           </div>
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* Floating proof cards */}

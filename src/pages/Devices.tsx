@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { trpc } from "@/providers/trpc";
 import Seo from "@/components/Seo";
 import Reveal from "@/components/Reveal";
@@ -57,8 +58,16 @@ export default function Devices() {
         <Reveal className="flex flex-wrap justify-center gap-2.5 mb-6">
           {([["device_new", "Brand New"], ["device_refurb", "Refurbished"]] as const).map(([k, l]) => (
             <button key={k} onClick={() => setTab(k)} aria-pressed={tab === k}
-              className={`glass-btn px-7 py-3 rounded-full text-sm font-semibold hover:-translate-y-0.5 ${tab === k ? "glass-btn-primary text-ivory" : "glass-btn-secondary text-ink/70 hover:text-burgundy"}`}>
-              {l}
+              className={`glass-btn px-7 py-3 rounded-full text-sm font-semibold hover:-translate-y-0.5 ${tab === k ? "text-ivory" : "glass-btn-secondary text-ink/70 hover:text-burgundy"}`}>
+              {tab === k && (
+                <motion.span
+                  layoutId="devices-kind-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  className="glass-btn-primary absolute inset-0 rounded-full"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="relative z-10">{l}</span>
             </button>
           ))}
         </Reveal>

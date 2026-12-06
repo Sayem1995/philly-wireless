@@ -142,11 +142,34 @@ body { background: rgb(var(--brand-surface)); }
     transition: opacity 220ms ease;
   }
 
+  .glass-btn-primary::after,
+  .glass-btn-light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 22%,
+      rgba(255, 255, 255, 0.26) 48%,
+      transparent 72%
+    );
+    transform: translateX(-125%);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .glass-btn-primary:hover:not(:disabled):not([aria-disabled="true"])::after,
+  .glass-btn-light:hover:not(:disabled):not([aria-disabled="true"])::after {
+    transform: translateX(125%);
+  }
+
   .glass-btn:active:not(:disabled):not([aria-disabled="true"]) {
     transform: scale(0.97);
   }
 
   .glass-btn-primary {
+    overflow: hidden;
     background: linear-gradient(
       180deg,
       rgb(var(--brand-primary-light) / 0.88) 0%,
@@ -233,6 +256,7 @@ body { background: rgb(var(--brand-surface)); }
   }
 
   .glass-btn-light {
+    overflow: hidden;
     background: linear-gradient(
       180deg,
       rgba(255, 255, 255, 0.92) 0%,
@@ -327,5 +351,35 @@ body { background: rgb(var(--brand-surface)); }
     box-shadow:
       0 0 0 3px rgb(var(--brand-primary) / 0.1),
       inset 0 1px 2px rgb(var(--brand-ink) / 0.02);
+  }
+
+  @keyframes craft-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .craft-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: craft-marquee 36s linear infinite;
+    will-change: transform;
+  }
+
+  .craft-marquee:hover .craft-marquee-track,
+  .craft-marquee:focus-within .craft-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .craft-marquee-track {
+      animation: none;
+      width: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
   }
 }

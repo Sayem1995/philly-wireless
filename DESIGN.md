@@ -144,14 +144,18 @@ Soft, organic curvature ties hardware precision to approachable hospitality:
 | Interaction | Duration | Timing Function |
 | --- | --- | --- |
 | Tactile press (`.glass-btn`) | `220ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Specular glass shimmer | `700ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Segmented pill glide (`layoutId`) | `360ms` | Spring (`stiffness: 420, damping: 34`) |
 | Hover lift (cards & CTAs) | `300ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
-| Scroll reveal | `450ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Scroll reveal & SVG path draw | `450ms–1200ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Ambient orbit & craft ticker | `28s–48s` | `linear` (infinite, pauses on hover) |
 
 Motion feels physical and restrained—never bouncy or distracting.
 
-- **iOS Tactile Press:** Every `.glass-btn` compresses slightly (`scale(0.97)`) on `:active` over `220ms` so taps feel responsive on touchscreens and desktops.
-- **Card Hover:** Interactive service and product cards glide upward gently over `300ms` with subtle icon rotation and brand-tinted shadow.
-- **Accessibility:** When `prefers-reduced-motion: reduce` is active, all animations and transitions collapse immediately (`0.01ms`) and `MotionConfig reducedMotion="user"` disables spring motion.
+- **iOS Tactile Press:** Every `.glass-btn` compresses slightly (`scale(0.97)`) on `:active` over `220ms` and catches a subtle diagonal specular light sweep on hover.
+- **Segmented Fluid Glide:** Navigation active pills, catalogue tabs, and assistant mode switchers use Framer Motion shared-layout springs (`layoutId`) so active highlights glide smoothly between choices like iOS segmented controls.
+- **Hardware Telemetry & Craft Graphics:** Custom SVG + Framer Motion graphics (`@src/components/MotionGraphics.tsx` and `@src/components/HeroDevice.tsx`) visualize live diagnostics, precision orbital lines, and a continuous craft ticker using GPU-composited `transform` and `opacity` only.
+- **Accessibility:** When `prefers-reduced-motion: reduce` is active, all animations, tickers, and pointer tilts collapse cleanly (`0.01ms` / static fallbacks) and `MotionConfig reducedMotion="user"` disables spring motion.
 
 ## Voice & Content Strategy
 

@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { trpc } from "@/providers/trpc";
 import Seo from "@/components/Seo";
 import Reveal from "@/components/Reveal";
@@ -64,8 +65,16 @@ export default function Pricing() {
         <Reveal className="flex flex-wrap justify-center gap-2.5 mb-8">
           {cats.map((c) => (
             <button key={c} onClick={() => { setCat(c); setBrand(null); }}
-              className={`glass-btn px-6 py-2.5 rounded-full text-sm font-medium hover:-translate-y-0.5 ${activeCat === c ? "glass-btn-primary text-ivory" : "glass-btn-secondary text-ink/70 hover:text-burgundy"}`}>
-              {CATEGORY_LABELS[c] ?? c.charAt(0).toUpperCase() + c.slice(1)}
+              className={`glass-btn px-6 py-2.5 rounded-full text-sm font-medium hover:-translate-y-0.5 ${activeCat === c ? "text-ivory" : "glass-btn-secondary text-ink/70 hover:text-burgundy"}`}>
+              {activeCat === c && (
+                <motion.span
+                  layoutId="pricing-cat-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                  className="glass-btn-primary absolute inset-0 rounded-full"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="relative z-10">{CATEGORY_LABELS[c] ?? c.charAt(0).toUpperCase() + c.slice(1)}</span>
             </button>
           ))}
         </Reveal>
@@ -73,8 +82,16 @@ export default function Pricing() {
           <Reveal className="flex flex-wrap justify-center gap-2.5 mb-10">
             {brands.map((b) => (
               <button key={b} onClick={() => setBrand(b)}
-                className={`glass-btn px-5 py-2 rounded-full text-[13px] ${activeBrand === b ? "glass-btn-dark text-ivory" : "glass-btn-secondary text-ink/65 hover:text-ink"}`}>
-                {b}
+                className={`glass-btn px-5 py-2 rounded-full text-[13px] ${activeBrand === b ? "text-ivory" : "glass-btn-secondary text-ink/65 hover:text-ink"}`}>
+                {activeBrand === b && (
+                  <motion.span
+                    layoutId="pricing-brand-pill"
+                    transition={{ type: "spring", stiffness: 440, damping: 34 }}
+                    className="glass-btn-dark absolute inset-0 rounded-full"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{b}</span>
               </button>
             ))}
           </Reveal>

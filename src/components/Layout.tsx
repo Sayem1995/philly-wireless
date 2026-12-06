@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Phone, MapPin, Clock, MessageCircle, Facebook, Instagram, Twitter, ArrowUp, ArrowUpRight, ShoppingBag, Wrench } from "lucide-react";
 import Logo from "./Logo";
 import CartDrawer from "./CartDrawer";
@@ -79,26 +79,29 @@ function Navbar() {
             <Logo />
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-6 ml-4 border-l border-ink/10 pl-6" aria-label="Main navigation">
+          <nav className="hidden xl:flex items-center gap-1 ml-4 border-l border-ink/10 pl-4" aria-label="Main navigation">
             {NAV.map((n) => (
               <NavLink
                 key={n.to}
                 to={n.to}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `group relative py-2 text-[10.5px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                  `group relative px-3.5 py-2 rounded-full text-[10.5px] font-semibold uppercase tracking-[0.15em] transition-colors ${
                     isActive ? "text-burgundy" : "text-ink/55 hover:text-ink"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    {n.label}
-                    <span
-                      className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-burgundy transition-transform duration-300 ${
-                        isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                      }`}
-                    />
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="glass-badge absolute inset-0 rounded-full bg-blush-light/85"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{n.label}</span>
                   </>
                 )}
               </NavLink>
@@ -147,11 +150,16 @@ function Navbar() {
         </div>
       </div>
 
-      {open && (
-        <nav
-          className="xl:hidden max-h-[calc(100vh-72px)] overflow-y-auto border-t border-blush bg-ivory/92 backdrop-blur-2xl px-6 py-5 shadow-xl"
-          aria-label="Mobile navigation"
-        >
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="xl:hidden max-h-[calc(100vh-72px)] overflow-y-auto border-t border-blush bg-ivory/92 backdrop-blur-2xl px-6 py-5 shadow-xl"
+            aria-label="Mobile navigation"
+          >
           <div className="grid">
             {MOBILE_NAV.map((n, i) => (
               <NavLink
@@ -186,8 +194,9 @@ function Navbar() {
               <Wrench size={15} /> Book a Repair
             </Link>
           </div>
-        </nav>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
@@ -327,10 +336,13 @@ export default function Layout() {
       <Footer />
       <CartDrawer />
       <AssistantWidget />
-      <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noreferrer" aria-label="Chat with us"
-        className="glass-btn glass-btn-primary fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full text-ivory grid place-items-center hover:-translate-y-1">
-        <MessageCircle size={22} />
-      </a>
+      <div className="fixed bottom-6 right-6 z-40">
+        <span className="pointer-events-none absolute inset-0 rounded-full animate-ping bg-burgundy/25 [animation-duration:3.2s]" aria-hidden="true" />
+        <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noreferrer" aria-label="Chat with us"
+          className="glass-btn glass-btn-primary relative w-14 h-14 rounded-full text-ivory grid place-items-center hover:-translate-y-1">
+          <MessageCircle size={22} className="relative z-10" />
+        </a>
+      </div>
       <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top" tabIndex={top ? 0 : -1}
         className={`glass-btn glass-btn-secondary fixed bottom-40 right-6 z-40 w-11 h-11 rounded-full text-burgundy grid place-items-center ${top ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
         <ArrowUp size={18} />
