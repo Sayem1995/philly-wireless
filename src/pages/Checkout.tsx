@@ -25,8 +25,7 @@ import {
   type PaymentMethod,
 } from "@contracts/orders";
 
-const field =
-  "w-full border border-ink/15 rounded-2xl px-5 py-4 text-sm bg-white focus:outline-none focus:border-burgundy transition-colors";
+const field = "editorial-input";
 
 const cardChoice = (active: boolean) =>
   `w-full text-left p-4 rounded-2xl border transition-all duration-300 ${
@@ -215,7 +214,7 @@ export default function Checkout() {
         >
           <div className="space-y-6">
             {/* contact */}
-            <div className="bg-white border border-blush rounded-3xl p-6 sm:p-8">
+            <div className="editorial-card rounded-3xl p-6 sm:p-8">
               <div className="flex items-center justify-between mb-5">
                 <h2 className="font-serif text-2xl text-ink">1. Contact</h2>
                 <span className="text-[11px] uppercase tracking-[0.15em] text-ink/35">
@@ -260,7 +259,7 @@ export default function Checkout() {
             </div>
 
             {/* fulfilment */}
-            <div className="bg-white border border-blush rounded-3xl p-6 sm:p-8">
+            <div className="editorial-card rounded-3xl p-6 sm:p-8">
               <h2 className="font-serif text-2xl text-ink mb-5">2. Pickup or delivery</h2>
               <div className="grid sm:grid-cols-2 gap-3">
                 <button
@@ -308,7 +307,7 @@ export default function Checkout() {
             </div>
 
             {/* payment */}
-            <div className="bg-white border border-blush rounded-3xl p-6 sm:p-8">
+            <div className="editorial-card rounded-3xl p-6 sm:p-8">
               <div className="flex items-center gap-2.5 mb-1">
                 <h2 className="font-serif text-2xl text-ink">3. Payment</h2>
                 <Lock size={15} className="text-ink/30" />
@@ -348,7 +347,7 @@ export default function Checkout() {
             </div>
 
             {/* notes */}
-            <div className="bg-white border border-blush rounded-3xl p-6 sm:p-8">
+            <div className="editorial-card rounded-3xl p-6 sm:p-8">
               <h2 className="font-serif text-2xl text-ink mb-4">Anything we should know?</h2>
               <textarea
                 className={`${field} resize-none`}
@@ -362,7 +361,7 @@ export default function Checkout() {
           </div>
 
           {/* summary */}
-          <aside className="bg-white border border-blush rounded-3xl p-6 sm:p-7 lg:sticky lg:top-28">
+          <aside className="editorial-card rounded-3xl p-6 sm:p-7 lg:sticky lg:top-28">
             <h2 className="font-serif text-2xl text-ink mb-5">Your order</h2>
             <ul className="space-y-3.5 max-h-64 overflow-y-auto pr-1">
               {items.map((item) => {

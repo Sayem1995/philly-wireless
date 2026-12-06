@@ -79,7 +79,7 @@ export default function Cart() {
           </Reveal>
         ) : (
           <div className="grid lg:grid-cols-[1.6fr_1fr] gap-8 items-start">
-            <Reveal className="bg-white border border-blush rounded-3xl overflow-hidden">
+            <Reveal className="editorial-card rounded-3xl overflow-hidden">
               <ul className="divide-y divide-blush/60">
                 {items.map((item) => {
                   const imageUrl = productImageUrl(item);
@@ -140,7 +140,7 @@ export default function Cart() {
               </ul>
             </Reveal>
 
-            <Reveal className="bg-white border border-blush rounded-3xl p-6 sm:p-7 lg:sticky lg:top-28">
+            <Reveal className="editorial-card rounded-3xl p-6 sm:p-7 lg:sticky lg:top-28">
               <h2 className="font-serif text-2xl text-ink mb-5">Order summary</h2>
               <dl className="space-y-3 text-sm">
                 <div className="flex justify-between">

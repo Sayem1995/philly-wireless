@@ -19,7 +19,7 @@ export default function Services() {
         <div className="max-w-7xl mx-auto px-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {SERVICES.map((s, i) => (
             <Reveal key={s.title} delay={(i % 3) * 0.07}>
-              <div className="group bg-white rounded-3xl border border-blush p-8 h-full hover:-translate-y-2 hover:shadow-xl hover:shadow-burgundy/10 hover:border-burgundy/30 transition-all duration-500">
+              <div className="editorial-card group rounded-3xl p-8 h-full hover:-translate-y-2 hover:shadow-xl hover:shadow-burgundy/10 hover:border-burgundy/30 transition-all duration-500">
                 <div className="w-13 h-13 w-[52px] h-[52px] rounded-2xl bg-blush grid place-items-center mb-6 group-hover:bg-burgundy transition-colors duration-500">
                   <s.icon size={24} className="text-burgundy group-hover:text-ivory transition-colors duration-500" />
                 </div>

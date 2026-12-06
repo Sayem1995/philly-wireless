@@ -104,7 +104,7 @@ export default function Devices() {
               const imageUrl = productImageUrl(p);
               return (
               <Reveal key={p.id} delay={(i % 3) * 0.07}>
-                <div className="group bg-white rounded-3xl border border-blush overflow-hidden hover:-translate-y-2 hover:shadow-xl hover:shadow-burgundy/10 transition-all duration-500">
+                <div className="editorial-card group rounded-3xl overflow-hidden hover:-translate-y-2 hover:shadow-xl hover:shadow-burgundy/10 transition-all duration-500">
                   <div className="aspect-[4/3] bg-gradient-to-br from-blush-light to-blush grid place-items-center relative overflow-hidden">
                     {/* Product image when the admin uploaded one; icon otherwise. */}
                     {imageUrl ? (
@@ -121,9 +121,9 @@ export default function Devices() {
                       <Smartphone size={72} strokeWidth={1} className="text-burgundy/40 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3" />
                     )}
                     <span className="pointer-events-none absolute inset-0 z-[1] -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                    {p.badge && <span className="absolute top-4 left-4 z-10 bg-burgundy text-ivory text-[11px] font-semibold tracking-wide px-3.5 py-1.5 rounded-full">{p.badge}</span>}
+                    {p.badge && <span className="glass-btn glass-btn-primary absolute top-4 left-4 z-10 text-ivory text-[11px] font-semibold tracking-wide px-3.5 py-1.5 rounded-full">{p.badge}</span>}
                     {p.kind === "device_refurb" && (
-                      <span className="absolute top-4 right-4 z-10 bg-ivory/90 text-burgundy text-[11px] font-semibold px-3 py-1.5 rounded-full flex items-center gap-1">
+                      <span className="glass-badge absolute top-4 right-4 z-10 text-burgundy text-[11px] font-semibold px-3 py-1.5 rounded-full flex items-center gap-1">
                         <BadgeCheck size={12} /> 1-yr warranty
                       </span>
                     )}

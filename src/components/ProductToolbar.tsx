@@ -34,7 +34,7 @@ export default function ProductToolbar({
           value={query}
           onChange={(event) => onQuery(event.target.value)}
           placeholder={placeholder}
-          className="w-full rounded-full border border-ink/15 bg-white py-3 pl-10 pr-10 text-sm text-ink placeholder:text-ink/35 focus:border-burgundy focus:outline-none"
+          className="w-full rounded-full border border-burgundy/15 bg-white/85 backdrop-blur-md py-3 pl-10 pr-10 text-sm text-ink placeholder:text-ink/35 shadow-sm focus:border-burgundy focus:bg-white focus:outline-none transition-colors"
         />
         {query && (
           <button
@@ -52,7 +52,7 @@ export default function ProductToolbar({
         <span className="text-[12px] text-ink/45 tabular-nums" aria-live="polite">
           {resultCount} {resultCount === 1 ? "item" : "items"}
         </span>
-        <label className="relative inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-3.5 py-2.5">
+        <label className="relative inline-flex items-center gap-2 rounded-full border border-burgundy/15 bg-white/85 backdrop-blur-md px-3.5 py-2.5 shadow-sm">
           <ArrowUpDown size={14} className="text-ink/40" />
           <span className="sr-only">Sort {label}</span>
           <select

@@ -24,7 +24,7 @@ export default function CartDrawer() {
         if (!open) closeCart();
       }}
     >
-      <SheetContent side="right" className="w-full sm:max-w-md bg-ivory p-0 gap-0">
+      <SheetContent side="right" className="glass-surface-elevated w-full sm:max-w-md p-0 gap-0 border-l border-blush/80">
         <SheetHeader className="px-6 pt-6 pb-4 pr-12 border-b border-blush">
           <SheetTitle className="font-serif text-2xl text-ink flex items-center gap-2.5">
             <ShoppingBag size={19} className="text-burgundy" />
@@ -56,14 +56,14 @@ export default function CartDrawer() {
                 <Link
                   to="/devices"
                   onClick={closeCart}
-                  className="bg-burgundy text-ivory text-sm font-semibold px-6 py-3 rounded-full hover:bg-burgundy-dark transition-colors"
+                  className="glass-btn glass-btn-primary text-ivory text-sm font-semibold px-6 py-3 rounded-full"
                 >
                   Shop devices
                 </Link>
                 <Link
                   to="/accessories"
                   onClick={closeCart}
-                  className="border border-burgundy/25 text-burgundy text-sm font-semibold px-6 py-3 rounded-full hover:bg-blush transition-colors"
+                  className="glass-btn glass-btn-secondary text-burgundy text-sm font-semibold px-6 py-3 rounded-full"
                 >
                   Browse accessories
                 </Link>

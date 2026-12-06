@@ -67,9 +67,9 @@ export default function Home() {
               </a>
             </motion.div>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.5 }}
-              className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[13px] text-ink/55">
+              className="mt-10 flex flex-wrap gap-2.5 text-[12.5px] text-ink/70">
               {([[Zap, "Same-Day Repairs"], [ShieldCheck, "Lifetime Warranty"], [Award, "Certified Technicians"]] as const).map(([Icon, label], i) => (
-                <span key={i} className="flex items-center gap-2"><Icon size={15} className="text-burgundy" />{label}</span>
+                <span key={i} className="glass-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-medium"><Icon size={14} className="text-burgundy" />{label}</span>
               ))}
             </motion.div>
           </div>
@@ -87,7 +87,7 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {SERVICES.slice(0, 8).map((s, i) => (
               <Reveal key={s.title} delay={i * 0.06}>
-                <Link to="/services" className="group block bg-white rounded-3xl border border-blush p-7 h-full hover:-translate-y-2 hover:shadow-xl hover:shadow-burgundy/10 hover:border-burgundy/30 transition-all duration-500">
+                <Link to="/services" className="editorial-card group block rounded-3xl p-7 h-full hover:-translate-y-2 hover:shadow-xl hover:shadow-burgundy/10 hover:border-burgundy/30 transition-all duration-500">
                   <div className="w-12 h-12 rounded-2xl bg-blush grid place-items-center mb-5 group-hover:bg-burgundy transition-colors duration-500">
                     <s.icon size={22} className="text-burgundy group-hover:text-ivory transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110" />
                   </div>
@@ -127,7 +127,7 @@ export default function Home() {
           <div className="grid md:grid-cols-5 gap-5">
             {PROCESS.map((p, i) => (
               <Reveal key={p.n} delay={i * 0.08}>
-                <div className="bg-ivory rounded-3xl p-7 h-full border border-blush hover:-translate-y-2 hover:shadow-lg hover:shadow-burgundy/10 transition-all duration-500">
+                <div className="editorial-card bg-ivory rounded-3xl p-7 h-full hover:-translate-y-2 hover:shadow-lg hover:shadow-burgundy/10 transition-all duration-500">
                   <p className="font-serif text-3xl text-burgundy/30 mb-4">{p.n}</p>
                   <h3 className="font-serif text-lg text-ink mb-2">{p.title}</h3>
                   <p className="text-[13px] text-ink/55 leading-relaxed">{p.desc}</p>
@@ -154,7 +154,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {TESTIMONIALS.map((t, i) => (
               <Reveal key={t.name} delay={i * 0.08}>
-                <figure className="group relative overflow-hidden bg-white rounded-3xl border border-blush p-7 h-full flex flex-col hover:-translate-y-2 hover:shadow-xl hover:shadow-burgundy/10 transition-all duration-500">
+                <figure className="editorial-card group relative overflow-hidden rounded-3xl p-7 h-full flex flex-col hover:-translate-y-2 hover:shadow-xl hover:shadow-burgundy/10 transition-all duration-500">
                   <span className="absolute inset-x-7 top-0 h-px origin-left scale-x-0 bg-burgundy/30 transition-transform duration-500 group-hover:scale-x-100" />
                   <div className="flex text-[#FBBC05] mb-4">{[...Array(5)].map((_, j) => <Star key={j} size={14} fill="currentColor" />)}</div>
                   <blockquote className="text-[15px] text-ink/70 leading-relaxed flex-1">“{t.text}”</blockquote>

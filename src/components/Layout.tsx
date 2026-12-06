@@ -68,10 +68,10 @@ function Navbar() {
       </div>
 
       <div
-        className={`border-b transition-all duration-500 ${
+        className={`transition-all duration-500 ${
           scrolled
-            ? "border-blush bg-ivory/95 backdrop-blur-xl shadow-[0_10px_30px_-22px_rgba(43,26,24,0.45)]"
-            : "border-blush/70 bg-ivory/95 backdrop-blur-md"
+            ? "glass-surface-nav"
+            : "border-b border-blush/70 bg-ivory/85 backdrop-blur-md"
         }`}
       >
         <div className="max-w-7xl mx-auto px-5 h-[72px] flex items-center gap-5">
@@ -149,7 +149,7 @@ function Navbar() {
 
       {open && (
         <nav
-          className="xl:hidden max-h-[calc(100vh-72px)] overflow-y-auto border-t border-blush bg-ivory px-6 py-5 shadow-xl"
+          className="xl:hidden max-h-[calc(100vh-72px)] overflow-y-auto border-t border-blush bg-ivory/92 backdrop-blur-2xl px-6 py-5 shadow-xl"
           aria-label="Mobile navigation"
         >
           <div className="grid">

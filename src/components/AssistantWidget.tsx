@@ -236,9 +236,9 @@ export default function AssistantWidget() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="assistant-title"
-            className="fixed bottom-24 right-4 z-[70] flex max-h-[min(680px,calc(100dvh-7rem))] w-[min(420px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-ink/10 bg-ivory shadow-2xl shadow-ink/30 sm:right-6"
+            className="glass-surface-elevated fixed bottom-24 right-4 z-[70] flex max-h-[min(680px,calc(100dvh-7rem))] w-[min(420px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl sm:right-6"
           >
-            <header className="flex items-start justify-between gap-4 border-b border-blush bg-white px-5 py-4">
+            <header className="flex items-start justify-between gap-4 border-b border-blush bg-white/80 px-5 py-4 backdrop-blur-md">
               <div className="flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-2xl bg-blush text-burgundy">
                   <Bot size={20} />
@@ -405,7 +405,7 @@ export default function AssistantWidget() {
               <div className="mt-3 grid grid-cols-3 gap-1.5">
                 <a
                   href={STORE.phoneHref}
-                  className="flex items-center justify-center gap-1 rounded-xl bg-blush-light px-2 py-2 text-[10.5px] font-semibold text-burgundy transition-colors hover:bg-blush"
+                  className="glass-btn glass-btn-secondary flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-[10.5px] font-semibold text-burgundy"
                 >
                   <Phone size={12} /> Call
                 </a>
@@ -413,7 +413,7 @@ export default function AssistantWidget() {
                   href={`https://wa.me/${BRAND.whatsapp}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-center gap-1 rounded-xl bg-blush-light px-2 py-2 text-[10.5px] font-semibold text-burgundy transition-colors hover:bg-blush"
+                  className="glass-btn glass-btn-secondary flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-[10.5px] font-semibold text-burgundy"
                 >
                   <MessageCircle size={12} /> WhatsApp
                 </a>

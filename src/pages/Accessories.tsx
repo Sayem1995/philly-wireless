@@ -88,7 +88,7 @@ export default function Accessories() {
               const imageUrl = productImageUrl(p);
               return (
               <Reveal key={p.id} delay={(i % 4) * 0.06}>
-                <div className="group bg-white rounded-3xl border border-blush overflow-hidden h-full flex flex-col hover:-translate-y-2 hover:shadow-xl hover:shadow-burgundy/10 transition-all duration-500">
+                <div className="editorial-card group rounded-3xl overflow-hidden h-full flex flex-col hover:-translate-y-2 hover:shadow-xl hover:shadow-burgundy/10 transition-all duration-500">
                   {/* Product image when the admin uploaded one; icon otherwise. */}
                   {imageUrl && (
                     <div className="relative aspect-[4/3] bg-blush-light overflow-hidden">

@@ -13,7 +13,7 @@ export default function Contact() {
     onSuccess: () => { toast.success("Message sent — we'll reply within a few hours."); setForm({ name: "", email: "", phone: "", message: "" }); },
     onError: () => toast.error("Something went wrong — please call us instead."),
   });
-  const field = "w-full border border-ink/15 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:border-burgundy bg-white";
+  const field = "editorial-input";
   return (
     <>
       <Seo title="Contact Us" description={`Visit ${BRAND.name} at ${STORE.address}, ${STORE.city}. Call ${STORE.phone} or send us a message.`} />
@@ -43,7 +43,7 @@ export default function Contact() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <form className="bg-white border border-blush rounded-3xl p-8 md:p-10 space-y-4"
+          <form className="editorial-card rounded-3xl p-8 md:p-10 space-y-4"
             onSubmit={(e) => { e.preventDefault(); send.mutate(form); }}>
             <h2 className="font-serif text-2xl mb-2">Send us a message</h2>
             <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your name" className={field} aria-label="Your name" />

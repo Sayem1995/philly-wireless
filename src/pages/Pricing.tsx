@@ -82,7 +82,7 @@ export default function Pricing() {
         <Reveal className="mb-8">
           <ModelPriceLookup />
         </Reveal>
-        <Reveal className="bg-white rounded-3xl border border-blush overflow-hidden shadow-sm">
+        <Reveal className="editorial-card rounded-3xl overflow-hidden">
           {isLoading ? (
             <p className="p-14 text-center text-ink/40">Loading pricing…</p>
           ) : (
