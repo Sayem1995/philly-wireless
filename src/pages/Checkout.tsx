@@ -314,7 +314,9 @@ export default function Checkout() {
                 <Lock size={15} className="text-ink/30" />
               </div>
               <p className="text-[12.5px] text-ink/45 mb-5">
-                Card details are only entered on Stripe's secure page — never on this site.
+                {onlineCard
+                  ? "Card details are only entered on Stripe's secure page — never on this site."
+                  : "Pay when you pick up or receive your order — no card details are needed online."}
               </p>
               <div className="space-y-2.5">
                 {paymentChoices.map((choice) => (

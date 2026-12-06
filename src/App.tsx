@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react"
 import { Routes, Route } from "react-router"
 import { MotionConfig } from "framer-motion"
 import Layout from "./components/Layout"
@@ -7,31 +8,42 @@ import Pricing from "./pages/Pricing"
 import Devices from "./pages/Devices"
 import Accessories from "./pages/Accessories"
 import Booking from "./pages/Booking"
-import Cart from "./pages/Cart"
-import Checkout from "./pages/Checkout"
-import OrderConfirmation from "./pages/OrderConfirmation"
 import About from "./pages/About"
 import Contact from "./pages/Contact"
 import Faq from "./pages/Faq"
-import Blog from "./pages/Blog"
-import BlogPost from "./pages/BlogPost"
-import Login from "./pages/Login"
-import Receipt from "./pages/Receipt"
-import NotFound from "./pages/NotFound"
-import AdminLayout from "./pages/admin/AdminLayout"
-import Dashboard from "./pages/admin/Dashboard"
-import AdminAssistant from "./pages/admin/Assistant"
-import AdminBookings from "./pages/admin/Bookings"
-import AdminOrders from "./pages/admin/Orders"
-import AdminCustomers from "./pages/admin/Customers"
-import AdminInventory from "./pages/admin/Inventory"
-import AdminProducts from "./pages/admin/Products"
-import AdminPricing from "./pages/admin/Pricing"
-import AdminReports from "./pages/admin/Reports"
+
+const Cart = lazy(() => import("./pages/Cart"))
+const Checkout = lazy(() => import("./pages/Checkout"))
+const OrderConfirmation = lazy(() => import("./pages/OrderConfirmation"))
+const Blog = lazy(() => import("./pages/Blog"))
+const BlogPost = lazy(() => import("./pages/BlogPost"))
+const Login = lazy(() => import("./pages/Login"))
+const Receipt = lazy(() => import("./pages/Receipt"))
+const NotFound = lazy(() => import("./pages/NotFound"))
+
+const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"))
+const Dashboard = lazy(() => import("./pages/admin/Dashboard"))
+const AdminAssistant = lazy(() => import("./pages/admin/Assistant"))
+const AdminBookings = lazy(() => import("./pages/admin/Bookings"))
+const AdminOrders = lazy(() => import("./pages/admin/Orders"))
+const AdminCustomers = lazy(() => import("./pages/admin/Customers"))
+const AdminInventory = lazy(() => import("./pages/admin/Inventory"))
+const AdminProducts = lazy(() => import("./pages/admin/Products"))
+const AdminPricing = lazy(() => import("./pages/admin/Pricing"))
+const AdminReports = lazy(() => import("./pages/admin/Reports"))
+
+function RouteFallback() {
+  return (
+    <div className="min-h-[60vh] grid place-items-center bg-ivory text-ink/40 text-sm">
+      Loading…
+    </div>
+  )
+}
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
+    <Suspense fallback={<RouteFallback />}>
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
@@ -65,6 +77,7 @@ export default function App() {
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </Suspense>
     </MotionConfig>
   )
 }
