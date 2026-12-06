@@ -34,7 +34,7 @@ export default function AdminLayout() {
             The admin area needs a staff account. If you were signed in, your session may have
             expired.
           </p>
-          <Link to={LOGIN_PATH} className="bg-burgundy text-ivory text-sm font-semibold px-6 py-3 rounded-full hover:bg-burgundy-dark transition-colors">
+          <Link to={LOGIN_PATH} className="glass-btn glass-btn-primary text-ivory text-sm font-semibold px-6 py-3 rounded-full inline-block">
             Go to sign in
           </Link>
         </div>

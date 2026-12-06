@@ -35,7 +35,7 @@ export default function Services() {
           ))}
         </div>
         <Reveal className="text-center mt-16">
-          <Link to="/book" className="bg-burgundy text-ivory font-semibold px-9 py-4 rounded-full hover:bg-burgundy-dark hover:-translate-y-1 hover:shadow-xl hover:shadow-burgundy/25 transition-all duration-300 inline-block">
+          <Link to="/book" className="glass-btn glass-btn-primary text-ivory font-semibold px-9 py-4 rounded-full hover:-translate-y-1 inline-block">
             Book Your Repair
           </Link>
         </Reveal>

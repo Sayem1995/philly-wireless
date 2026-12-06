@@ -73,8 +73,8 @@ export default function AddToCartButton({
         soldOut
           ? "bg-ink/10 text-ink/40 cursor-not-allowed"
           : tone === "solid"
-            ? "bg-burgundy text-ivory hover:bg-burgundy-dark hover:-translate-y-0.5 hover:shadow-lg hover:shadow-burgundy/20"
-            : "border border-burgundy/25 text-burgundy hover:bg-burgundy hover:text-ivory",
+            ? "glass-btn glass-btn-primary text-ivory hover:-translate-y-0.5"
+            : "glass-btn glass-btn-secondary text-burgundy hover:-translate-y-0.5",
         className,
       )}
     >

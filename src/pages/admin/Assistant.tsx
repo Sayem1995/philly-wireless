@@ -86,7 +86,7 @@ function ProposalCard({ proposal }: { proposal: Proposal }) {
             type="button"
             onClick={() => void approve()}
             disabled={apply.isPending}
-            className="inline-flex items-center gap-1 rounded-full bg-burgundy px-3 py-1.5 text-[11px] font-semibold text-ivory transition-colors hover:bg-burgundy-dark disabled:opacity-50"
+            className="glass-btn glass-btn-primary inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold text-ivory disabled:opacity-50"
           >
             {apply.isPending ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
             Approve
@@ -95,7 +95,7 @@ function ProposalCard({ proposal }: { proposal: Proposal }) {
             type="button"
             onClick={() => setState("dismissed")}
             disabled={apply.isPending}
-            className="inline-flex items-center gap-1 rounded-full border border-ink/10 px-3 py-1.5 text-[11px] font-medium text-ink/50 transition-colors hover:border-ink/25 hover:text-ink disabled:opacity-50"
+            className="glass-btn glass-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-medium text-ink/70 hover:text-ink disabled:opacity-50"
           >
             <X size={12} /> Dismiss
           </button>

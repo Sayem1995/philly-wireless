@@ -325,7 +325,7 @@ export default function OrderConfirmation() {
                     type="button"
                     onClick={() => pay.mutate({ token })}
                     disabled={pay.isPending}
-                    className="mt-3 inline-flex items-center gap-2 bg-burgundy text-ivory text-[13px] font-semibold px-5 py-2.5 rounded-full hover:bg-burgundy-dark disabled:opacity-40 transition-colors"
+                    className="glass-btn glass-btn-primary mt-3 inline-flex items-center gap-2 text-ivory text-[13px] font-semibold px-5 py-2.5 rounded-full disabled:opacity-40"
                   >
                     {pay.isPending && <Loader2 size={14} className="animate-spin" />}
                     Pay now by card
@@ -361,14 +361,14 @@ export default function OrderConfirmation() {
         <div className="flex flex-wrap justify-center gap-3 mt-7">
           <Link
             to="/devices"
-            className="inline-flex items-center gap-2 bg-burgundy text-ivory text-sm font-semibold px-6 py-3 rounded-full hover:bg-burgundy-dark transition-colors"
+            className="glass-btn glass-btn-primary inline-flex items-center gap-2 text-ivory text-sm font-semibold px-6 py-3 rounded-full"
           >
             <ShoppingBag size={15} /> Keep shopping
           </Link>
           <button
             type="button"
             onClick={() => window.print()}
-            className="border border-burgundy/25 text-burgundy text-sm font-semibold px-6 py-3 rounded-full hover:bg-blush transition-colors"
+            className="glass-btn glass-btn-secondary text-burgundy text-sm font-semibold px-6 py-3 rounded-full"
           >
             Print this page
           </button>

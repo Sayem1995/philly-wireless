@@ -613,17 +613,17 @@ export default function Booking() {
               </button>
               {step < 6 ? (
                 <button onClick={next} disabled={!canNext}
-                  className="inline-flex items-center gap-2 bg-burgundy text-ivory font-semibold px-8 py-4 rounded-full hover:bg-burgundy-dark hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-300">
+                  className="glass-btn glass-btn-primary inline-flex items-center gap-2 text-ivory font-semibold px-8 py-4 rounded-full hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
                   {step === 3 ? "Add repair" : step === 4 ? "Choose a time" : "Continue"} <ChevronRight size={16} />
                 </button>
               ) : step === 6 ? (
                 <button onClick={next} disabled={!canNext}
-                  className="inline-flex items-center gap-2 bg-burgundy text-ivory font-semibold px-8 py-4 rounded-full hover:bg-burgundy-dark hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-300">
+                  className="glass-btn glass-btn-primary inline-flex items-center gap-2 text-ivory font-semibold px-8 py-4 rounded-full hover:-translate-y-0.5 disabled:opacity-40 disabled:cursor-not-allowed">
                   Review Booking <ChevronRight size={16} />
                 </button>
               ) : (
                 <button onClick={submit} disabled={book.isPending}
-                  className="bg-burgundy text-ivory font-semibold px-9 py-4 rounded-full hover:bg-burgundy-dark hover:-translate-y-0.5 disabled:opacity-50 transition-all duration-300">
+                  className="glass-btn glass-btn-primary text-ivory font-semibold px-9 py-4 rounded-full hover:-translate-y-0.5 disabled:opacity-50">
                   {book.isPending ? "Confirming…" : "Confirm Booking"}
                 </button>
               )}

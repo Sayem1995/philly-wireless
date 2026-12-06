@@ -13,7 +13,7 @@ export default function NotFound() {
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-muted-foreground">Page not found</p>
-          <Button asChild className="w-full">
+          <Button asChild variant="glass-primary" className="w-full">
             <Link to="/">Back to Home</Link>
           </Button>
         </CardContent>

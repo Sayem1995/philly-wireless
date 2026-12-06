@@ -50,7 +50,7 @@ export default function Contact() {
             <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Email address" className={field} aria-label="Email address" />
             <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="Phone (optional)" className={field} aria-label="Phone number" />
             <textarea required rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="How can we help?" className={`${field} resize-none`} aria-label="Message" />
-            <button disabled={send.isPending} className="w-full bg-burgundy text-ivory font-semibold py-4 rounded-full hover:bg-burgundy-dark hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50">
+            <button disabled={send.isPending} className="glass-btn glass-btn-primary w-full text-ivory font-semibold py-4 rounded-full hover:-translate-y-0.5 disabled:opacity-50">
               {send.isPending ? "Sending…" : "Send Message"}
             </button>
           </form>

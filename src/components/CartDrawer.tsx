@@ -147,7 +147,7 @@ export default function CartDrawer() {
               className={`block text-center text-sm font-semibold px-6 py-3.5 rounded-full transition-colors ${
                 issue
                   ? "bg-ink/10 text-ink/40 pointer-events-none"
-                  : "bg-burgundy text-ivory hover:bg-burgundy-dark"
+                  : "glass-btn glass-btn-primary text-ivory"
               }`}
             >
               Checkout

@@ -108,18 +108,18 @@ export default function Receipt() {
                 toast.error("Could not create the PDF. Try Print instead.");
               }
             }}
-            className="inline-flex items-center gap-2 bg-burgundy text-ivory text-sm font-semibold px-6 py-3 rounded-full hover:bg-burgundy-dark transition-colors"
+            className="glass-btn glass-btn-primary inline-flex items-center gap-2 text-ivory text-sm font-semibold px-6 py-3 rounded-full"
           >
             <Download size={15} /> Download PDF
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 border border-burgundy/30 text-burgundy text-sm font-semibold px-6 py-3 rounded-full hover:bg-blush transition-colors"
+            className="glass-btn glass-btn-secondary inline-flex items-center gap-2 text-burgundy text-sm font-semibold px-6 py-3 rounded-full"
           >
             <Printer size={15} /> Print receipt
           </button>
-          <Link to="/" className="inline-flex items-center border border-ink/10 text-ink/55 text-sm font-semibold px-6 py-3 rounded-full hover:bg-white transition-colors">
+          <Link to="/" className="glass-btn glass-btn-secondary inline-flex items-center text-ink/70 text-sm font-semibold px-6 py-3 rounded-full">
             Done
           </Link>
         </div>

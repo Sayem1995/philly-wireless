@@ -65,13 +65,13 @@ export default function Cart() {
             <div className="flex flex-wrap justify-center gap-3">
               <Link
                 to="/devices"
-                className="bg-burgundy text-ivory text-sm font-semibold px-7 py-3.5 rounded-full hover:bg-burgundy-dark transition-colors"
+                className="glass-btn glass-btn-primary text-ivory text-sm font-semibold px-7 py-3.5 rounded-full"
               >
                 Shop devices
               </Link>
               <Link
                 to="/accessories"
-                className="border border-burgundy/25 text-burgundy text-sm font-semibold px-7 py-3.5 rounded-full hover:bg-blush transition-colors"
+                className="glass-btn glass-btn-secondary text-burgundy text-sm font-semibold px-7 py-3.5 rounded-full"
               >
                 Browse accessories
               </Link>
@@ -185,7 +185,7 @@ export default function Cart() {
                 className={`mt-5 flex items-center justify-center gap-2 text-sm font-semibold px-6 py-4 rounded-full transition-all duration-300 ${
                   issue
                     ? "bg-ink/10 text-ink/40 pointer-events-none"
-                    : "bg-burgundy text-ivory hover:bg-burgundy-dark hover:-translate-y-0.5"
+                    : "glass-btn glass-btn-primary text-ivory hover:-translate-y-0.5"
                 }`}
               >
                 Continue to checkout <ArrowRight size={16} />

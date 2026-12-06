@@ -59,10 +59,10 @@ export default function Home() {
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }}
               className="mt-9 flex flex-wrap gap-4">
-              <Link to="/book" className="group bg-burgundy text-ivory font-semibold px-8 py-4 rounded-full hover:bg-burgundy-dark hover:-translate-y-1 hover:shadow-xl hover:shadow-burgundy/25 transition-all duration-300 inline-flex items-center gap-2">
+              <Link to="/book" className="glass-btn glass-btn-primary group text-ivory font-semibold px-8 py-4 rounded-full hover:-translate-y-1 inline-flex items-center gap-2">
                 Book a Repair <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-              <a href={STORE.phoneHref} className="border border-burgundy/25 text-burgundy font-semibold px-8 py-4 rounded-full hover:bg-blush hover:-translate-y-1 transition-all duration-300 inline-flex items-center gap-2">
+              <a href={STORE.phoneHref} className="glass-btn glass-btn-secondary text-burgundy font-semibold px-8 py-4 rounded-full hover:-translate-y-1 inline-flex items-center gap-2">
                 <Phone size={17} /> {STORE.phone}
               </a>
             </motion.div>
@@ -177,8 +177,8 @@ export default function Home() {
           <h2 className="font-serif text-4xl md:text-5xl mb-5">Broken device?<br />We'll fix it today.</h2>
           <p className="text-blush/80 mb-9">Free diagnostics · No appointment needed · Most repairs in under an hour</p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/book" className="bg-ivory text-burgundy font-semibold px-8 py-4 rounded-full hover:-translate-y-1 hover:shadow-xl transition-all duration-300">Book a Repair</Link>
-            <a href={STORE.phoneHref} className="border border-blush/40 text-ivory font-semibold px-8 py-4 rounded-full hover:bg-white/10 hover:-translate-y-1 transition-all duration-300">Call {STORE.phone}</a>
+            <Link to="/book" className="glass-btn glass-btn-light text-burgundy font-semibold px-8 py-4 rounded-full hover:-translate-y-1">Book a Repair</Link>
+            <a href={STORE.phoneHref} className="glass-btn glass-btn-ghost-dark text-ivory font-semibold px-8 py-4 rounded-full hover:-translate-y-1">Call {STORE.phone}</a>
           </div>
         </Reveal>
       </section>

@@ -64,7 +64,7 @@ export default function Pricing() {
         <Reveal className="flex flex-wrap justify-center gap-2.5 mb-8">
           {cats.map((c) => (
             <button key={c} onClick={() => { setCat(c); setBrand(null); }}
-              className={`px-6 py-2.5 rounded-full text-sm font-medium border transition-all duration-300 hover:-translate-y-0.5 ${activeCat === c ? "bg-burgundy text-ivory border-burgundy" : "border-burgundy/20 text-ink/60 hover:border-burgundy/50"}`}>
+              className={`glass-btn px-6 py-2.5 rounded-full text-sm font-medium hover:-translate-y-0.5 ${activeCat === c ? "glass-btn-primary text-ivory" : "glass-btn-secondary text-ink/70 hover:text-burgundy"}`}>
               {CATEGORY_LABELS[c] ?? c.charAt(0).toUpperCase() + c.slice(1)}
             </button>
           ))}
@@ -73,7 +73,7 @@ export default function Pricing() {
           <Reveal className="flex flex-wrap justify-center gap-2.5 mb-10">
             {brands.map((b) => (
               <button key={b} onClick={() => setBrand(b)}
-                className={`px-5 py-2 rounded-full text-[13px] border transition-all duration-300 ${activeBrand === b ? "bg-ink text-ivory border-ink" : "border-ink/15 text-ink/50 hover:border-ink/40"}`}>
+                className={`glass-btn px-5 py-2 rounded-full text-[13px] ${activeBrand === b ? "glass-btn-dark text-ivory" : "glass-btn-secondary text-ink/65 hover:text-ink"}`}>
                 {b}
               </button>
             ))}
@@ -114,8 +114,8 @@ export default function Pricing() {
             <p className="text-sm text-ink/60 mt-1">Bring it in — diagnostics are always free, with no obligation.</p>
           </div>
           <div className="flex gap-3">
-            <Link to="/book" className="bg-burgundy text-ivory font-semibold px-7 py-3.5 rounded-full hover:bg-burgundy-dark transition-colors">Book Now</Link>
-            <a href={STORE.phoneHref} className="border border-burgundy/30 text-burgundy font-semibold px-7 py-3.5 rounded-full hover:bg-ivory transition-colors">Call Us</a>
+            <Link to="/book" className="glass-btn glass-btn-primary text-ivory font-semibold px-7 py-3.5 rounded-full">Book Now</Link>
+            <a href={STORE.phoneHref} className="glass-btn glass-btn-secondary text-burgundy font-semibold px-7 py-3.5 rounded-full">Call Us</a>
           </div>
         </Reveal>
       </section>

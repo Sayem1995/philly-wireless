@@ -39,7 +39,7 @@ export default function Faq() {
         </div>
         <Reveal className="text-center mt-12">
           <p className="text-ink/55 text-sm mb-5">Still have a question?</p>
-          <Link to="/contact" className="bg-burgundy text-ivory font-semibold px-8 py-3.5 rounded-full hover:bg-burgundy-dark transition-colors">Contact Us</Link>
+          <Link to="/contact" className="glass-btn glass-btn-primary text-ivory font-semibold px-8 py-3.5 rounded-full inline-block">Contact Us</Link>
         </Reveal>
       </section>
     </>

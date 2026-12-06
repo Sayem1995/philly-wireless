@@ -110,7 +110,7 @@ function Navbar() {
               type="button"
               onClick={openCart}
               aria-label={count > 0 ? `Open cart, ${count} item${count === 1 ? "" : "s"}` : "Open cart"}
-              className="group inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/60 px-3 py-2 text-ink/70 transition-all hover:border-burgundy/30 hover:bg-white hover:text-burgundy"
+              className="glass-btn glass-btn-secondary group inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-ink/75 hover:text-burgundy"
             >
               <ShoppingBag size={17} className="transition-transform duration-300 group-hover:-rotate-6" />
               <span className="hidden sm:inline text-[10px] font-semibold uppercase tracking-[0.14em]">Bag</span>
@@ -129,7 +129,7 @@ function Navbar() {
 
             <Link
               to="/book"
-              className="group hidden sm:inline-flex items-center gap-2 rounded-full bg-burgundy px-5 py-2.5 text-[12px] font-semibold text-ivory shadow-sm shadow-burgundy/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-burgundy-dark hover:shadow-md"
+              className="glass-btn glass-btn-primary group hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[12px] font-semibold text-ivory hover:-translate-y-0.5"
             >
               <Wrench size={14} className="transition-transform duration-300 group-hover:rotate-12" />
               Book a Repair
@@ -174,14 +174,14 @@ function Navbar() {
           <div className="mt-5 flex gap-2">
             <a
               href={STORE.phoneHref}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-burgundy/25 px-5 py-3 text-sm font-semibold text-burgundy"
+              className="glass-btn glass-btn-secondary flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-burgundy"
             >
               <Phone size={15} /> Call
             </a>
             <Link
               to="/book"
               onClick={() => setOpen(false)}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-burgundy px-5 py-3 text-sm font-semibold text-ivory"
+              className="glass-btn glass-btn-primary flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-ivory"
             >
               <Wrench size={15} /> Book a Repair
             </Link>
@@ -281,7 +281,7 @@ function Footer() {
               aria-label="Email for newsletter"
               className="min-w-0 flex-1 rounded-full border border-blush/25 bg-white/[0.07] px-4 py-2.5 text-sm text-ivory placeholder:text-blush/45 focus:border-blush/70 focus:bg-white/10 focus:outline-none"
             />
-            <button className="rounded-full bg-blush px-5 py-2.5 text-sm font-semibold text-[#2b0f11] transition-colors hover:bg-ivory">
+            <button className="glass-btn glass-btn-light rounded-full px-5 py-2.5 text-sm font-semibold text-[#2b0f11]">
               Join
             </button>
           </form>
@@ -328,11 +328,11 @@ export default function Layout() {
       <CartDrawer />
       <AssistantWidget />
       <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noreferrer" aria-label="Chat with us"
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-burgundy text-ivory grid place-items-center shadow-lg shadow-burgundy/30 hover:bg-burgundy-dark hover:-translate-y-1 transition-all duration-300">
+        className="glass-btn glass-btn-primary fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full text-ivory grid place-items-center hover:-translate-y-1">
         <MessageCircle size={22} />
       </a>
       <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top" tabIndex={top ? 0 : -1}
-        className={`fixed bottom-40 right-6 z-40 w-11 h-11 rounded-full border border-burgundy/20 bg-ivory text-burgundy grid place-items-center shadow-md hover:bg-blush transition-all duration-300 ${top ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+        className={`glass-btn glass-btn-secondary fixed bottom-40 right-6 z-40 w-11 h-11 rounded-full text-burgundy grid place-items-center ${top ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
         <ArrowUp size={18} />
       </button>
     </div>

@@ -428,7 +428,7 @@ export default function Checkout() {
             <button
               type="submit"
               disabled={!canSubmit}
-              className="mt-5 w-full flex items-center justify-center gap-2 bg-burgundy text-ivory font-semibold px-6 py-4 rounded-full hover:bg-burgundy-dark hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0 disabled:cursor-not-allowed transition-all duration-300"
+              className="glass-btn glass-btn-primary mt-5 w-full flex items-center justify-center gap-2 text-ivory font-semibold px-6 py-4 rounded-full hover:-translate-y-0.5 disabled:opacity-40 disabled:hover:translate-y-0 disabled:cursor-not-allowed"
             >
               {create.isPending && <Loader2 size={16} className="animate-spin" />}
               {create.isPending

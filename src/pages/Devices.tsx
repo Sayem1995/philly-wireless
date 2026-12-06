@@ -57,7 +57,7 @@ export default function Devices() {
         <Reveal className="flex flex-wrap justify-center gap-2.5 mb-6">
           {([["device_new", "Brand New"], ["device_refurb", "Refurbished"]] as const).map(([k, l]) => (
             <button key={k} onClick={() => setTab(k)} aria-pressed={tab === k}
-              className={`px-7 py-3 rounded-full text-sm font-semibold border transition-all duration-300 hover:-translate-y-0.5 ${tab === k ? "bg-burgundy text-ivory border-burgundy" : "border-burgundy/20 text-ink/60 hover:border-burgundy/50"}`}>
+              className={`glass-btn px-7 py-3 rounded-full text-sm font-semibold hover:-translate-y-0.5 ${tab === k ? "glass-btn-primary text-ivory" : "glass-btn-secondary text-ink/70 hover:text-burgundy"}`}>
               {l}
             </button>
           ))}
@@ -65,7 +65,7 @@ export default function Devices() {
         <Reveal className="flex flex-wrap justify-center gap-2 mb-8">
           {subs.map((s) => (
             <button key={s} onClick={() => setSub(s)} aria-pressed={activeSub === s}
-              className={`px-4 py-1.5 rounded-full text-[12.5px] border transition-colors ${activeSub === s ? "bg-ink text-ivory border-ink" : "border-ink/15 text-ink/50 hover:border-ink/40"}`}>{s}</button>
+              className={`glass-btn px-4 py-1.5 rounded-full text-[12.5px] ${activeSub === s ? "glass-btn-dark text-ivory" : "glass-btn-secondary text-ink/65 hover:text-ink"}`}>{s}</button>
           ))}
         </Reveal>
         <ProductToolbar
@@ -83,7 +83,7 @@ export default function Devices() {
           <div role="alert" className="rounded-3xl border border-burgundy/20 bg-white px-6 py-14 text-center">
             <p className="font-serif text-2xl text-ink">We couldn’t load the devices.</p>
             <p className="mt-2 text-sm text-ink/55">Check your connection and try again.</p>
-            <button onClick={() => void refetch()} className="mt-5 rounded-full bg-burgundy px-6 py-3 text-sm font-semibold text-ivory hover:bg-burgundy-dark">
+            <button onClick={() => void refetch()} className="glass-btn glass-btn-primary mt-5 rounded-full px-6 py-3 text-sm font-semibold text-ivory">
               Try again
             </button>
           </div>
@@ -93,7 +93,7 @@ export default function Devices() {
             <p className="mt-2 text-sm text-ink/55">Try a different model or clear the filters.</p>
             <button
               onClick={() => { setQuery(""); setSub("All"); setSort("featured"); }}
-              className="mt-5 rounded-full border border-burgundy/25 px-6 py-3 text-sm font-semibold text-burgundy hover:bg-blush"
+              className="glass-btn glass-btn-secondary mt-5 rounded-full px-6 py-3 text-sm font-semibold text-burgundy"
             >
               Clear filters
             </button>

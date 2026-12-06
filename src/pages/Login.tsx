@@ -114,7 +114,7 @@ export default function Login() {
                 placeholder="Your password"
               />
             </div>
-            <Button type="submit" className="w-full" size="lg" disabled={submitting}>
+            <Button type="submit" variant="glass-primary" className="w-full" size="lg" disabled={submitting}>
               {submitting ? "Signing in…" : "Sign in"}
             </Button>
           </form>
@@ -123,7 +123,7 @@ export default function Login() {
           </div>
           <Button
             type="button"
-            variant="outline"
+            variant="glass"
             className="w-full"
             size="lg"
             disabled={submitting}

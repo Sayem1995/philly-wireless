@@ -218,10 +218,10 @@ export default function AssistantWidget() {
         onClick={() => setOpen(true)}
         aria-label="Open AI assistant"
         title="Ask the AI assistant"
-        className="fixed bottom-24 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-ink text-ivory shadow-lg shadow-ink/25 transition-all duration-300 hover:-translate-y-1 hover:bg-ink/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy focus-visible:ring-offset-2"
+        className="glass-btn glass-btn-dark fixed bottom-24 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full text-ivory hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy focus-visible:ring-offset-2"
       >
         <Sparkles size={22} />
-        <span className="absolute -right-0.5 -top-0.5 rounded-full bg-burgundy px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-ivory">AI</span>
+        <span className="glass-btn glass-btn-primary absolute -right-0.5 -top-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-ivory">AI</span>
       </button>
 
       {open && (
@@ -329,7 +329,7 @@ export default function AssistantWidget() {
                       key={prompt}
                       type="button"
                       onClick={() => void send(prompt)}
-                      className="rounded-full border border-burgundy/20 bg-white px-3 py-1.5 text-[11px] font-medium text-burgundy transition-colors hover:bg-blush"
+                      className="glass-btn glass-btn-secondary rounded-full px-3 py-1.5 text-[11px] font-medium text-burgundy"
                     >
                       {prompt}
                     </button>
@@ -387,7 +387,7 @@ export default function AssistantWidget() {
                   onClick={() => void send(input)}
                   disabled={!configured || assistant.isPending || !input.trim()}
                   aria-label="Send message"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-burgundy text-ivory transition-colors hover:bg-burgundy-dark disabled:cursor-not-allowed disabled:opacity-40"
+                  className="glass-btn glass-btn-primary grid h-10 w-10 shrink-0 place-items-center rounded-full text-ivory disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Send size={16} />
                 </button>
@@ -420,7 +420,7 @@ export default function AssistantWidget() {
                 <Link
                   to="/book"
                   onClick={close}
-                  className="flex items-center justify-center gap-1 rounded-xl bg-burgundy px-2 py-2 text-[10.5px] font-semibold text-ivory transition-colors hover:bg-burgundy-dark"
+                  className="glass-btn glass-btn-primary flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-[10.5px] font-semibold text-ivory"
                 >
                   <CalendarDays size={12} /> Book
                 </Link>
